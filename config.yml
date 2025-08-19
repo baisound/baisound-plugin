@@ -2,15 +2,13 @@ tiktok:
   log_directory: C:\WorkFolders\logs # ギフトログの保存先ディレクトリ
   gift_directory: C:\WorkFolders\logs\giftimages # ギフトデータ用のサブディレクトリ
   #  streamer: "exampleStreamer" # 接続するTikTokのストリーマー名
-  #  endpoint_url: "http://127.0.0.1/api/v1/tiktok/" # APIのエンドポイントURL
   reconnect_interval: 5
   reconnect_timeout: 16
   # TikTokストリーマー名（必須）
   streamer: xxxxxxxxx # TikTokストリーマーのユーザー名
-  defaultmobname: 弱ったバイさん
 
 targetPlayers: # Minecraftのプレイヤー
-  - baisound
+  - xxxxxxxxx
 
 commandBlockCheck:
   blocks:
@@ -18,13 +16,6 @@ commandBlockCheck:
     y: -62
     z: 37
     requiredCustomName: TrybaiCommandBlock
-
-# 開発者専用：エンドユーザーには排除して配布する事
-cloggerKey: jguMIZZEDXvSF2Y73RnxWQkQkpmAAQxg
-
-# ログ関連の設定
-settings:
-  enable_logging: true # ギフトログの保存を有効化するか（true/false）
 
 death:
   enable: true
@@ -38,5 +29,6 @@ death:
     '10':
       command: say {player} 死亡 {death_count} 回目!
       sound: custom.sounds.kill10
+
 currentResourcePackVersion: 1
 currentDataPackVersion: 1
