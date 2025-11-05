@@ -1,0 +1,317 @@
+# Fullpack (映え特化・ご褒美多め)
+roulette:
+  enabled: true
+  death_count_threshold: 25
+  cooldown_seconds: 10
+  reset_counter_on_trigger: false
+  disable_player_progression: false  # プレイヤー進行システム連携切断フラグ (true=切断, false=連携, デフォルト=false)
+  ignore:
+    worlds: ["lobby","creative"]
+    gamemodes: ["CREATIVE", "SPECTATOR"]
+#    permission_bypass: "roulette.bypass"
+  safety:
+    invulnerable_seconds: 8
+    prevent_block_damage: true
+    keep_equipment: true
+  fx:
+    title:
+      main: "&6&l🎭 配信映えルーレット！"
+      sub: "&7{player} の運試し配信！"
+      fadeIn: 10
+      stay: 60
+      fadeOut: 20
+    bossbar:
+      text: "&e&l⚡ 回転中…結果まで {sec}s"
+      color: "YELLOW"
+      style: "PROGRESS"
+      duration_seconds: 6
+    actionbar:
+      spinning: "&f抽選中… &7(残り {sec}s)"
+      result_good: "&a&l【歓喜】 &f{result_name}"
+      result_bad: "&c&l【阿鼻叫喚】 &f{result_name}"
+      result_fun: "&e&l【演出】 &f{result_name}"
+    sounds:
+      start: "entity.ender_dragon.growl"
+      tick:  "ui.button.click"
+      finish_good: "entity.firework_rocket.twinkle"
+      finish_bad:  "entity.wither.spawn"
+    particles:
+      start:
+        type: "totem_of_undying"
+        count: 120
+        radius: 1.2
+      loop:
+        type: "crit_magic"
+        count: 45
+        radius: 1.8
+      good:
+        type: "firework"
+        count: 2
+      bad:
+        type: "explosion_large"
+        count: 1
+      fun:
+        type: "happy_villager"
+        count: 20
+  entries:
+    # GOOD（配信用ご褒美を多めにしつつ演出で映え）
+    - id: "god_mode_8s"
+      name: "神の加護（8秒）"
+      weight: 8
+      mood: "GOOD"
+      cmd:
+        - "effect give {player} minecraft:resistance 9 255 true"
+        - "effect give {player} minecraft:regeneration 9 2 true"
+        - "effect give {player} minecraft:absorption 9 4 true"
+    - id: "totem_combo"
+      name: "トーテム＋花火フィナーレ"
+      weight: 7
+      mood: "GOOD"
+      cmd:
+        - "give {player} minecraft:totem_of_undying 1"
+        - "summon firework_rocket ~ ~1 ~ {LifeTime:40}"
+        - "summon firework_rocket ~1 ~1 ~ {LifeTime:40}"
+        - "summon firework_rocket ~-1 ~1 ~ {LifeTime:40}"
+    - id: "xp_shower"
+      name: "経験値シャワー（+450pt）"
+      weight: 7
+      mood: "GOOD"
+      cmd:
+        - "xp add {player} 450 points"
+        - "playsound minecraft:entity.experience_orb.pickup master {player} ~ ~ ~ 1 1"
+
+    # FUN（配信映えするが比較的安全）
+    - id: "confetti_ring"
+      name: "紙吹雪TNTリング（安全）"
+      weight: 6
+      mood: "GOOD"
+      cmd:
+        - "execute at {player} run summon tnt ~1 ~ ~ {Fuse:30}"
+        - "execute at {player} run summon tnt ~-1 ~ ~ {Fuse:30}"
+        - "execute at {player} run summon tnt ~ ~ ~1 {Fuse:30}"
+        - "execute at {player} run summon tnt ~ ~ ~-1 {Fuse:30}"
+
+    # BAD（見た目ド派手・ブロック無傷）
+    - id: "lightning_parade"
+      name: "稲妻パレード（連鎖落雷）"
+      weight: 6
+      mood: "BAD"
+      cmd:
+        - "summon minecraft:lightning_bolt ~ ~ ~"
+        - "summon minecraft:lightning_bolt ~1 ~ ~"
+        - "summon minecraft:lightning_bolt ~-1 ~ ~"
+    - id: "mob_circle"
+      name: "取り巻きサプライズ（ゾンビ×12）"
+      weight: 5
+      mood: "BAD"
+      cmd:
+        - "execute at {player} run summon zombie ~1 ~ ~"
+        - "execute at {player} run summon zombie ~-1 ~ ~"
+        - "execute at {player} run summon zombie ~ ~ ~1"
+        - "execute at {player} run summon zombie ~ ~ ~-1"
+        - "execute at {player} run summon zombie ~2 ~ ~"
+        - "execute at {player} run summon zombie ~ ~2 ~"
+        - "execute at {player} run summon zombie ~1 ~ ~"
+        - "execute at {player} run summon zombie ~-1 ~ ~"
+        - "execute at {player} run summon zombie ~ ~ ~1"
+        - "execute at {player} run summon zombie ~ ~ ~-1"
+        - "execute at {player} run summon zombie ~2 ~ ~"
+        - "execute at {player} run summon zombie ~ ~2 ~"
+    - id: "panic_tp"
+      name: "パニック転移（半径400）"
+      weight: 5
+      mood: "BAD"
+      cmd:
+        - "spreadplayers ~ ~ 80 400 false {player}"
+    # 超レア（盛り上がり最大）
+    - id: "jackpot_totem_x2"
+      name: "ジャックポット：トーテム×2"
+      weight: 2
+      mood: "GOOD"
+      cmd:
+        - "give {player} minecraft:totem_of_undying 2"
+        - "summon firework_rocket ~ ~1 ~ {LifeTime:50}"
+    # ハズレでも映える
+    - id: "lightning_camera"
+      name: "落雷カメラ（演出のみ）"
+      weight: 6
+      mood: "BAD"
+      cmd:
+        - "summon minecraft:lightning_bolt ~ ~ ~"
+    - id: "zombie_fans"
+      name: "ゾンビファン来場（×10）"
+      weight: 6
+      mood: "BAD"
+      cmd:
+        - "execute at {player} run summon zombie ~1 ~ ~"
+        - "execute at {player} run summon zombie ~-1 ~ ~"
+        - "execute at {player} run summon zombie ~ ~ ~1"
+        - "execute at {player} run summon zombie ~ ~ ~-1"
+        - "execute at {player} run summon zombie ~2 ~ ~"
+        - "execute at {player} run summon zombie ~1 ~ ~"
+        - "execute at {player} run summon zombie ~-1 ~ ~"
+        - "execute at {player} run summon zombie ~ ~ ~1"
+        - "execute at {player} run summon zombie ~ ~ ~-1"
+        - "execute at {player} run summon zombie ~2 ~ ~"
+    - id: "panic_tp"
+      name: "パニック転移（半径600）"
+      weight: 6
+      mood: "BAD"
+      cmd:
+        - "spreadplayers ~ ~ 120 600 false {player}"
+    - id: "confetti_show"
+      name: "花火＆紙吹雪ショー"
+      weight: 10
+      mood: "GOOD"
+      cmd:
+        - "summon firework_rocket ~ ~1 ~ {LifeTime:40}"
+        - "summon firework_rocket ~1 ~1 ~ {LifeTime:40}"
+        - "summon firework_rocket ~-1 ~1 ~ {LifeTime:40}"
+    - id: "totem_gift"
+      name: "不死のトーテム"
+      weight: 6
+      mood: "GOOD"
+      cmd:
+        - "give {player} minecraft:totem_of_undying 1"
+    - id: "safe_tnt_ring"
+      name: "安全TNTリング"
+      weight: 6
+      mood: "FUN"
+      cmd:
+        - "execute at {player} run summon tnt ~1 ~ ~ {Fuse:30}"
+        - "execute at {player} run summon tnt ~-1 ~ ~ {Fuse:30}"
+        - "execute at {player} run summon tnt ~ ~ ~1 {Fuse:30}"
+        - "execute at {player} run summon tnt ~ ~ ~-1 {Fuse:30}"
+    - id: "lightning_photo"
+      name: "落雷フォト（ダメージ軽減）"
+      weight: 5
+      mood: "FUN"
+      cmd:
+        - "effect give {player} minecraft:resistance 6 255 true"
+        - "summon minecraft:lightning_bolt ~ ~ ~"
+    - id: "mini_mob_circle"
+      name: "取り巻き（ゾンビ×9）"
+      weight: 5
+      mood: "FUN"
+      cmd:
+        - "execute at {player} run summon zombie ~1 ~ ~"
+        - "execute at {player} run summon zombie ~-1 ~ ~"
+        - "execute at {player} run summon zombie ~ ~ ~1"
+        - "execute at {player} run summon zombie ~1 ~ ~"
+        - "execute at {player} run summon zombie ~-1 ~ ~"
+        - "execute at {player} run summon zombie ~ ~ ~1"
+        - "execute at {player} run summon zombie ~1 ~ ~"
+        - "execute at {player} run summon zombie ~-1 ~ ~"
+        - "execute at {player} run summon zombie ~ ~ ~1"
+    - id: "short_tp"
+      name: "近距離転移（半径20）"
+      weight: 4
+      mood: "FUN"
+      cmd:
+        - "spreadplayers ~ ~ 60 20 false {player}"
+    - id: "chain_fireworks"
+      name: "花火→稲妻→紙吹雪（連鎖）"
+      weight: 8
+      mood: "GOOD"
+      cmd:
+        - "summon firework_rocket ~ ~1 ~ {LifeTime:30}"
+        - "summon minecraft:lightning_bolt ~ ~ ~"
+        - "summon firework_rocket ~1 ~1 ~ {LifeTime:30}"
+    - id: "chain_safe_tnt"
+      name: "TNTリング→稲妻（安全）"
+      weight: 6
+      mood: "FUN"
+      cmd:
+        - "execute at {player} run summon tnt ~1 ~ ~ {Fuse:30}"
+        - "execute at {player} run summon tnt ~-1 ~ ~ {Fuse:30}"
+        - "summon minecraft:lightning_bolt ~ ~ ~"
+    - id: "chain_mobs"
+      name: "ゾンビ×4→スロー（演出）"
+      weight: 6
+      mood: "BAD"
+      cmd:
+        - "execute at {player} run summon zombie ~1 ~ ~"
+        - "execute at {player} run summon zombie ~-1 ~ ~"
+        - "execute at {player} run summon zombie ~ ~ ~1"
+        - "execute at {player} run summon zombie ~ ~ ~-1"
+        - "effect give {player} minecraft:slowness 6 0 true"
+    - id: "chain_tp"
+      name: "短距離転移→花火（半径30）"
+      weight: 6
+      mood: "FUN"
+      cmd:
+        - "spreadplayers ~ ~ 50 30 false {player}"
+        - "summon firework_rocket ~ ~1 ~ {LifeTime:30}"
+    # 派手な幸運系 (重み高め)
+    - id: "god_mode_10s"
+      name: "完全なる神の加護"
+      weight: 15
+      mood: "GOOD"
+      cmd:
+        - "effect give {player} minecraft:resistance 11 255 true"
+        - "effect give {player} minecraft:regeneration 11 3 true"
+        - "effect give {player} minecraft:absorption 11 4 true"
+
+    - id: "ultimate_speed"
+      name: "風神の翼"
+      weight: 12
+      mood: "GOOD"
+      cmd:
+        - "effect give {player} minecraft:speed 120 3 true"
+        - "effect give {player} minecraft:jump_boost 120 3 true"
+        - "effect give {player} minecraft:slow_falling 120 1 true"
+    - id: "lucky_effects"
+      name: "幸運の加護"
+      weight: 8
+      mood: "GOOD"
+      cmd:
+        - "effect give {player} minecraft:luck 600 2 true"
+        - "effect give {player} minecraft:haste 300 2 true"
+        - "effect give {player} minecraft:night_vision 600 1 true"
+
+    - id: "healing_fountain"
+      name: "生命の泉"
+      weight: 7
+      mood: "GOOD"
+      cmd:
+        - "effect give {player} minecraft:instant_health 1 5 true"
+        - "effect give {player} minecraft:saturation 1 5 true"
+        - "effect give {player} minecraft:regeneration 120 2 true"
+    # 派手な試練系 (重み低め - ショーケース用)
+    - id: "lightning_storm"
+      name: "雷雲の怒り"
+      weight: 8
+      mood: "BAD"
+      cmd:
+        - "summon minecraft:lightning_bolt {x} {y} {z}"
+        - "summon minecraft:lightning_bolt ~5 ~ ~"
+        - "summon minecraft:lightning_bolt ~-5 ~ ~"
+    - id: "chaos_teleport"
+      name: "次元の歪み"
+      weight: 6
+      mood: "BAD"
+      cmd:
+        - "spreadplayers {x} {z} 100 500 false {player}"
+        - "effect give {player} minecraft:nausea 10 1 true"
+    - id: "elemental_curse"
+      name: "四元素の呪い"
+      weight: 5
+      mood: "BAD"
+      cmd:
+        - "effect give {player} minecraft:poison 60 1 true"
+        - "effect give {player} minecraft:slowness 60 2 true"
+        - "effect give {player} minecraft:weakness 60 1 true"
+        - "effect give {player} minecraft:mining_fatigue 60 1 true"
+    - id: "gravity_chaos"
+      name: "重力の混乱"
+      weight: 4
+      mood: "BAD"
+      cmd:
+        - "effect give {player} minecraft:levitation 15 3 true"
+    - id: "darkness_veil"
+      name: "永遠の夜"
+      weight: 3
+      mood: "BAD"
+      cmd:
+        - "effect give {player} minecraft:blindness 60 1 true"
+        - "effect give {player} minecraft:slowness 60 2 true"

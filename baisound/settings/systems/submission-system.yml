@@ -1,0 +1,117 @@
+# ===========================================
+# 提出チェストシステム設定
+# ===========================================
+submission_system:
+  # 基本設定
+  enabled: true
+  max_items: 64
+  cooldown: 30
+  
+  # 保護機能
+  protection:
+    enabled: true
+    spawn_radius: 100
+  
+  # メッセージ設定
+  messages:
+    submission:
+      success: '&a[Baisound] &7提出完了: &f{item} &7x{amount} &a(+{points}pt)'
+      failed: '&c[Baisound] &7提出失敗: &c{reason}'
+      cooldown: '&e[Baisound] &7クールダウン中: &eあと{time}秒'
+      invalid_item: '&c[Baisound] &7このアイテムは提出できません'
+      event_not_active: '&c[Baisound] &7イベントが開催されていません'
+  
+  # 提出箱設定
+  chests:
+  - world: 採掘
+    display-name: '&f[baisoundチーム] &f提出箱'
+    x: -14
+    y: 65
+    z: 35
+    team: baisound
+  - world: 採掘
+    display-name: '&f[test2チーム] &f提出箱'
+    x: -13
+    y: 65
+    z: 22
+    team: test2
+  - world: 採掘
+    display-name: '&f[test3チーム] &f提出箱'
+    x: -14
+    y: 65
+    z: 29
+    team: test3
+  
+  # 鉱石配点設定
+  points:
+    # --- オーバーワールド（通常） ---
+    COAL_ORE: 0 # 石炭鉱石（基本）
+    IRON_ORE: 0 # 鉄鉱石（やや希少）
+    COPPER_ORE: 0 # 銅鉱石（基本）
+    GOLD_ORE: 0 # 金鉱石（やや希少）
+    REDSTONE_ORE: 0 # レッドストーン鉱石（中程度）
+    LAPIS_ORE: 0 # ラピスラズリ鉱石（中程度）
+    DIAMOND_ORE: 0 # ダイヤモンド鉱石（貴重）
+    EMERALD_ORE: 8 # エメラルド鉱石（最高級）
+    RAW_IRON: 0 # 粗鉄（鉄鉱石から通常採掘）
+    RAW_COPPER: 0 # 粗銅（銅鉱石から通常採掘）
+    RAW_GOLD: 0 # 粗金（金鉱石から通常採掘）
+    
+    # --- オーバーワールド（深層岩：+1補正） ---
+    DEEPSLATE_COAL_ORE: 0 # 深層岩の石炭鉱石
+    DEEPSLATE_IRON_ORE: 0 # 深層岩の鉄鉱石
+    DEEPSLATE_COPPER_ORE: 0 # 深層岩の銅鉱石
+    DEEPSLATE_GOLD_ORE: 0 # 深層岩の金鉱石
+    DEEPSLATE_REDSTONE_ORE: 0 # 深層岩のレッドストーン鉱石
+    DEEPSLATE_LAPIS_ORE: 0 # 深層岩のラピスラズリ鉱石
+    DEEPSLATE_DIAMOND_ORE: 0 # 深層岩のダイヤモンド鉱石
+    DEEPSLATE_EMERALD_ORE: 0 # 深層岩のエメラルド鉱石
+    
+    # --- ネザー（環境リスク補正 +1） ---
+    NETHER_QUARTZ_ORE: 0 # ネザー水晶鉱石
+    NETHER_GOLD_ORE: 0 # ネザー金鉱石
+    ANCIENT_DEBRIS: 0 # 古代の残骸（最高級・別格）
+    
+    # --- 通常採掘で入手できる精錬済みアイテム（鉱石より低めの設定） ---
+    COAL: 1 # 石炭（石炭鉱石から通常採掘）
+    IRON_INGOT: 3 # 鉄
+    COPPER_INGOT: 3 # 銅
+    GOLD_INGOT: 10 # 金
+    REDSTONE: 3 # レッドストーン（レッドストーン鉱石から）
+    LAPIS_LAZULI: 3 # ラピスラズリ（ラピス鉱石から）
+    DIAMOND: 30 # ダイヤモンド（ダイヤ鉱石から通常採掘）
+    EMERALD: 50 # エメラルド（エメラルド鉱石から通常採掘）
+    QUARTZ: 0 # ネザー水晶（ネザー水晶鉱石から）
+    
+    # --- 特殊アイテム ---
+    NETHERITE_SCRAP: 0 # ネザライトの欠片（古代の残骸精錬後）
+  
+  # 表示設定
+  display:
+    # スコアボード
+    sidebar: false # サイドバーランキング表示
+    sidebar_title: '&6&l🏆 採掘ポイント'
+    sidebar_format: '&{color}{team}: &f{score}pt'
+    
+    # 提出時エフェクト
+    actionbar: true # ActionBar表示
+    actionbar_format: '&a+{points}pt &7({item})'
+    title_on_submit: true # タイトル表示
+    title_main: '&a&l提出完了！'
+    title_sub: '&7+{points}ポイント獲得'
+    title_duration:
+    - 10
+    - 40
+    - 10
+    sound_effect: ENTITY_EXPERIENCE_ORB_PICKUP
+    sound_volume: 1.0
+    sound_pitch: 1.2
+  
+  # イベント管理
+  event:
+    auto_start: false
+    max_duration: 3600
+    warning_times:
+    - 300
+    - 60
+    - 10

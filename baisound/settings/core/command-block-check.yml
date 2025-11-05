@@ -1,0 +1,25 @@
+# ===========================================
+# コマンドブロックチェック設定
+# ===========================================
+command_block_check:
+  enabled: true
+  enable: true
+  
+  # チェック対象ブロック設定
+  blocks:
+    - x: -6
+      y: -62
+      z: 37
+      requiredCustomName: TrybaiCommandBlock
+  
+  # ライセンス連携設定
+  license_validation:
+    enabled: true
+    check_interval_seconds: 300
+    failure_action: "disable_features"
+  
+  # セキュリティ設定
+  security:
+    validate_location: true
+    validate_custom_name: true
+    alert_on_failure: true

@@ -1,0 +1,31 @@
+# ===========================================
+# アクションルーレットシステム設定
+# ===========================================
+action_roulette:
+  # 基本設定
+  enabled: true # システム有効化
+  profile: like-mob # デフォルトプロファイル
+
+  # ワールド制限
+  ignore_worlds:
+    - lobby
+    - creative
+
+  # 統計・ログ
+  enable_statistics: true # 実行統計の記録
+  log_results: true # 結果のログ出力
+
+  # v4.0.14 拡張演出システム
+  enhanced_effects:
+    enabled: true # 拡張演出システム有効化
+    level: CINEMATIC # 演出レベル: SIMPLE/NORMAL/ENHANCED/CINEMATIC
+    duration: 5 # 演出継続時間（秒）
+    
+    # ==== 演出要素のON/OFF ====
+    particles: true # パーティクル効果
+    sounds: true # 音響効果
+    titles: true # タイトル表示
+    boss_bar: true # ボスバー
+    action_bar: true # アクションバー
+    screen_effects: true # スクリーン効果（ポーション効果）
+    cinematic_mode: true # シネマティックモード（時刻/天気固定）

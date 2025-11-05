@@ -1,0 +1,184 @@
+# ===========================================
+# EPIC FIGHT互換性設定（ソースコード完全同期版）
+# ===========================================
+# ===========================================
+# EPIC FIGHT互換性設定（ソースコード完全同期版）
+# ===========================================
+epic_fight_compatibility:
+  # EPIC FIGHT互換性システム全体の有効/無効制御
+  # プラグイン起動時にEPIC FIGHTプラグインの検出と互換性確認を行うかを制御
+  enabled: true
+  
+  # ウィッチAI復元システム
+  witch_ai_restoration:
+    # ウィッチAI復元機能の有効/無効制御（メインスイッチ）
+    # EPIC FIGHT導入環境とEPIC FIGHT未検出環境の両方で使用される最重要設定
+    enabled: true
+    
+    # AI復元処理の遅延時間（tick単位）
+    # EPIC FIGHTのAI置換完了を待つための遅延、デフォルト10tick（0.5秒）
+    delay_ticks: 10
+    
+    # ウィッチの移動速度倍率（0.1-5.0推奨）
+    # 0.8=通常の80%速度、1.0=通常速度、2.0=2倍速度で移動
+    movement_speed: 0.8
+    
+    # ウィッチの攻撃射程距離（ブロック単位）
+    # 7.0=7ブロック射程、値が大きすぎるとリスポーン地点圧迫の原因となる
+    attack_range: 7.0
+    
+    # ウィッチの攻撃間隔（tick単位）
+    # 100tick=5秒間隔、短すぎると連続攻撃で死の無限ループが発生する可能性
+    attack_interval_ticks: 100
+    
+    # 1体のウィッチが行う最大攻撃回数
+    # 15回攻撃後は攻撃を停止し、過度な攻撃によるゲームバランス破綻を防ぐ
+    max_attacks_per_witch: 15
+    
+    # プレイヤーリスポーン後の保護時間（秒単位）
+    # 10秒間はウィッチからの攻撃を受けず、リスポーンキル防止に重要
+    respawn_protection_seconds: 10
+    
+    # ダメージを受けていない時間での保護（秒単位）
+    # 3秒間ダメージを受けていないプレイヤーへのウィッチ攻撃を抑制
+    no_damage_protection_seconds: 3
+    
+    # メッセージクールダウン制御
+    message_cooldowns:
+      # ウィッチ攻撃時のメッセージ表示間隔（秒単位）
+      # 5秒間隔で攻撃メッセージを表示、短すぎるとチャット欄が溢れる
+      witch_attack_message_seconds: 5
+      
+      # ウィッチ攻撃時の視覚効果表示間隔（秒単位）
+      # 3秒間隔でパーティクルやサウンド効果を再生、パフォーマンス配慮
+      witch_attack_effects_seconds: 3
+      
+      # リスポーン保護メッセージの表示間隔（秒単位）
+      # 8秒間隔でリスポーン保護中の通知メッセージを表示
+      respawn_protection_message_seconds: 8
+      
+      # ウィッチテレポート警告メッセージの表示間隔（秒単位）
+      # 6秒間隔でテレポート攻撃の警告メッセージを表示
+      witch_teleport_message_seconds: 6
+
+  # # テスト用の設定
+  # # ウィッチAI復元システム
+  # witch_ai_restoration:
+  #   # ウィッチAI復元機能の有効/無効制御（メインスイッチ）
+  #   # EPIC FIGHT導入環境とEPIC FIGHT未検出環境の両方で使用される最重要設定
+  #   enabled: true
+    
+  #   # AI復元処理の遅延時間（tick単位）
+  #   # EPIC FIGHTのAI置換完了を待つための遅延、デフォルト10tick（0.5秒）
+  #   delay_ticks: 10
+    
+  #   # ウィッチの移動速度倍率（0.1-5.0推奨）
+  #   # 0.8=通常の80%速度、1.0=通常速度、2.0=2倍速度で移動
+  #   movement_speed: 3.0
+    
+  #   # ウィッチの攻撃射程距離（ブロック単位）
+  #   # 7.0=7ブロック射程、値が大きすぎるとリスポーン地点圧迫の原因となる
+  #   attack_range: 25.0
+    
+  #   # ウィッチの攻撃間隔（tick単位）
+  #   # 100tick=5秒間隔、短すぎると連続攻撃で死の無限ループが発生する可能性
+  #   attack_interval_ticks: 40
+    
+  #   # 1体のウィッチが行う最大攻撃回数
+  #   # 15回攻撃後は攻撃を停止し、過度な攻撃によるゲームバランス破綻を防ぐ
+  #   max_attacks_per_witch: 15
+    
+  #   # プレイヤーリスポーン後の保護時間（秒単位）
+  #   # 10秒間はウィッチからの攻撃を受けず、リスポーンキル防止に重要
+  #   respawn_protection_seconds: 30
+    
+  #   # ダメージを受けていない時間での保護（秒単位）
+  #   # 3秒間ダメージを受けていないプレイヤーへのウィッチ攻撃を抑制
+  #   no_damage_protection_seconds: 3
+    
+  #   # メッセージクールダウン制御
+  #   message_cooldowns:
+  #     # ウィッチ攻撃時のメッセージ表示間隔（秒単位）
+  #     # 5秒間隔で攻撃メッセージを表示、短すぎるとチャット欄が溢れる
+  #     witch_attack_message_seconds: 7
+      
+  #     # ウィッチ攻撃時の視覚効果表示間隔（秒単位）
+  #     # 3秒間隔でパーティクルやサウンド効果を再生、パフォーマンス配慮
+  #     witch_attack_effects_seconds: 3
+      
+  #     # リスポーン保護メッセージの表示間隔（秒単位）
+  #     # 8秒間隔でリスポーン保護中の通知メッセージを表示
+  #     respawn_protection_message_seconds: 8
+      
+  #     # ウィッチテレポート警告メッセージの表示間隔（秒単位）
+  #     # 6秒間隔でテレポート攻撃の警告メッセージを表示
+  #     witch_teleport_message_seconds: 6
+
+# # EPIC FIGHT互換性設定
+# epic_fight_compatibility:
+#   enabled: true
+  
+#   # 基本互換性設定
+#   basic_compatibility:
+#     auto_detection_enabled: true
+#     force_compatibility_mode: false
+#     fallback_to_vanilla: true
+    
+#   # ウィッチAI復元システム
+#   witch_ai_restoration:
+#     enabled: true
+    
+#     # 復元設定
+#     restoration_settings:
+#       auto_restore_on_spawn: true
+#       restore_interval_minutes: 5
+#       max_restoration_attempts: 3
+      
+#     # AI行動設定
+#     ai_behaviors:
+#       natural_spawning: true
+#       potion_throwing: true
+#       player_targeting: true
+#       flee_behavior: true
+      
+#     # 復元条件
+#     restoration_conditions:
+#       epic_fight_detected: true
+#       ai_malfunction_detected: true
+#       manual_trigger_enabled: true
+      
+#   # EPIC FIGHT統合設定
+#   epic_fight_integration:
+#     enabled: true
+#     combat_integration:
+#       preserve_epic_fight_combat: true
+#       disable_vanilla_combat: false
+#       hybrid_mode_enabled: true
+      
+#   # 互換性監視
+#   compatibility_monitoring:
+#     enabled: true
+#     check_interval_minutes: 10
+#     auto_repair_enabled: true
+#     alert_on_conflicts: true
+
+#  delay_ticks: 10 # [TODO] 遅延時間 BaisoundCommand.java: 2360
+#  attack_range: 10.0 # [TODO] 攻撃射程 2362
+
+  # 1. テスト用設定（現在の実設定）
+
+  # src/main/resources/settings/systems/epic-fight-compatibility.yml
+  # - ウィッチが3倍速で移動（movement_speed: 3.0）
+  # - 25ブロック射程で攻撃（attack_range: 25.0）
+  # - 2秒間隔で連続攻撃（attack_interval_ticks: 40）
+  # - 30秒間リスポーン保護（respawn_protection_seconds: 30）
+  # - 高頻度メッセージ表示（2秒間隔）
+
+  # 2. 通常運用設定
+
+  # docs/epic_fight_compatibility_normal.yml
+  # - 通常の80%速度で移動（movement_speed: 0.8）
+  # - 7ブロック射程で攻撃（attack_range: 7.0）
+  # - 5秒間隔で攻撃（attack_interval_ticks: 100）
+  # - 10秒間リスポーン保護（respawn_protection_seconds: 10）
+  # - 適度な頻度メッセージ表示（5秒間隔）

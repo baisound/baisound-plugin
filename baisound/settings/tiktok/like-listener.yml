@@ -1,0 +1,32 @@
+# ===========================================
+# TikTok いいねリスナー設定
+# ===========================================
+like_listener:
+  enabled: true
+  enable_like_logging: true
+  
+  # 基本アクション
+  actions:
+    spawn:
+      COD:
+        type: COD
+        addSenderName: true
+        senderNameColor: '&e'
+  
+  # いいね目標設定
+  goals:
+    '1000':
+      recurring: true
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+            - "playsound minecraft:entity.player.levelup master @a ~ ~ ~ 1 1"
+            - baisound action like-mob <sender> <player>
+        title:
+          text: '&6&l🎉 いいね2000達成！'
+          subtitle: '&7<likeCount>件 - &f<sender>さんありがとう！'
+          fadeIn: 10
+          stay: 50
+          fadeOut: 20
+          fontsize: 1

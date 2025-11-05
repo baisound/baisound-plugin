@@ -1,0 +1,107 @@
+# 絵文字フィルタ設定
+emoji_filter:
+  enabled: true
+  
+  # 基本フィルタ設定
+  basic_settings:
+    filter_enabled: true
+    replacement_enabled: true
+    logging_enabled: true
+    
+  # 絵文字置換設定
+  emoji_replacements:
+    # 基本感情絵文字
+    "😀": ":D"
+    "😃": ":D"
+    "😄": ":D"
+    "😁": ":D"
+    "😊": ":)"
+    "😂": "XD"
+    "🤣": "XD"
+    "😢": ":("
+    "😭": ":("
+    "😡": ">:("
+    "😠": ">:("
+    
+    # ハート系絵文字
+    "❤️": "<3"
+    "💕": "<3"
+    "💖": "<3"
+    "💗": "<3"
+    "💓": "<3"
+    "💝": "<3"
+    
+    # 手のジェスチャー
+    "👍": "Good!"
+    "👎": "Bad"
+    "👏": "Clap"
+    "🙏": "Thank you"
+    "✋": "Hi"
+    "👋": "Bye"
+    
+    # 食べ物絵文字
+    "🍎": "Apple"
+    "🍰": "Cake"
+    "🍕": "Pizza"
+    "🍔": "Burger"
+    "🍜": "Ramen"
+    
+    # 動物絵文字
+    "🐶": "Dog"
+    "🐱": "Cat"
+    "🐼": "Panda"
+    "🦊": "Fox"
+    "🐸": "Frog"
+    
+    # 記号・マーク
+    "⭐": "*"
+    "✨": "*sparkle*"
+    "🔥": "Fire"
+    "💎": "Diamond"
+    "👑": "Crown"
+    
+  # 高度なフィルタ設定
+  advanced_filtering:
+    enabled: true
+    unicode_ranges:
+      - start: "U+1F600"
+        end: "U+1F64F"
+        action: "REPLACE"
+      - start: "U+1F680"
+        end: "U+1F6FF"
+        action: "REPLACE"
+      - start: "U+2600"
+        end: "U+26FF"
+        action: "REPLACE"
+        
+  # フィルタ動作設定
+  filter_behavior:
+    unknown_emoji_action: "REMOVE"  # REMOVE, KEEP, REPLACE_WITH_PLACEHOLDER
+    placeholder_text: "[emoji]"
+    consecutive_emoji_limit: 3
+    consecutive_action: "LIMIT"  # LIMIT, REMOVE_ALL, KEEP_FIRST
+    emoji_only_messages: "ALLOW"  # ALLOW, BLOCK, REPLACE
+    emoji_only_replacement: "[sticker]"
+    
+  # 地域別絵文字対応
+  regional_support:
+    enabled: true
+    japanese_emoji:
+      "🎌": "Japan"
+      "🗾": "Japan"
+      "🍙": "Onigiri"
+      "🍱": "Bento"
+      "🗼": "Tower"
+      
+  # パフォーマンス設定
+  performance:
+    cache_enabled: true
+    cache_size: 1000
+    batch_processing: true
+    async_processing: false
+    
+  # セキュリティ設定
+  security:
+    max_emoji_per_message: 10
+    filter_malicious_unicode: true
+    validate_replacement_safety: true

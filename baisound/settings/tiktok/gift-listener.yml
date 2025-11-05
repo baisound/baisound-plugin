@@ -1,0 +1,695 @@
+# ===========================================
+# TikTok ギフトリスナー設定
+# ===========================================
+gift_listener:
+  enabled: true
+  subscriber_double_action: false
+  
+  # デフォルトアクション
+  default:
+    actions:
+      execute:
+        asPlayer: true
+        commands:
+        - baisound skeleton <giftCount> 5 <sender>
+      title:
+        text: '&5<gift>'
+        subtitle: '&f<sender>：未登録ギフト'
+        fadeIn: 10
+        stay: 70
+        fadeOut: 20
+        fontsize: 1
+
+  # 個別ギフト設定
+  gifts:
+  # [7934]: [Heart Me]: [1] 金りんご
+    '7934':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - execute at @a run give @a enchanted_golden_apple 1
+        title:
+          text: '&e金りんご'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+          fontsize: 1
+    # [Rose] : {5655} : [1] ゾンビ
+    '5655':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - baisound zombie 1 5 <sender>
+        title:
+          text: '&5ゾンビ'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+    # [GG] : {8286} : [1] スケルトン
+    '6064':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - baisound skeleton 1 5 <sender>
+        title:
+          text: '&5スケルトン'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+    # [Nice to meet you] : {12202} : [1] 初見です
+    '12202':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - baisound sheep 3 5 <sender>
+        title:
+          text: '&5初見です'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+          fontsize: 1
+    # [13538]: [New Year Protection]: [5] お守り
+    '13538':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - execute at @a run give @a minecraft:oak_wood 10
+        title:
+          text: '&5お守り'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+    # [5487]: [Finger Heart]: [5] キラーウサギ
+    '5487':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - baisound kirarabbit 1 5 <sender>
+        title:
+          text: '&5殺人うさぎ'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+    # [Rosa] : {7997} : [10] [Rosa] : {8913} : [10] ハスク
+    '7997':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - baisound husk 3 5 <sender>
+        title:
+          text: '&5ハスク'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+    '8913':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - baisound husk 3 5 <sender>
+        title:
+          text: '&5ハスク'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+    # [6544]: [Ice Lolly]: [10] 金りんご
+    '6544':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - execute at @a run give @a enchanted_golden_apple 1
+        title:
+          text: '&5金りんご'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+    # [12898]: [Udon-nou]: [10] 回復
+    '12898':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - effect give @p minecraft:regeneration 15 5
+        title:
+          text: '&5回復'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+    # [9947]: [Friendship Necklace]: [10] クリーパー
+    '9947':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - baisound creeper 2 5 <sender>
+        title:
+          text: '&5クリーパー'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+    # [17412]: [Boo]: [10] クリーパー
+    '17412':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - baisound creeper 2 5 <sender>
+        title:
+          text: '&5クリーパー'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+          fontsize: 1
+    # [14463]: [Nebaarukun]: [10] エンダーパールｘ２
+    '14463':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - execute at @a run give @a minecraft:ender_pearl 2
+        title:
+          text: '&5エンダーパールｘ２'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+    # [13864]: [Fukkachan]: [10] 採掘速度上昇20秒
+    '13864':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - effect give @p minecraft:haste 20 3
+        title:
+          text: '&5採掘上昇20秒'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+          fontsize: 1
+    # [15063]: [Journey Pass]: [10] 採掘速度低下10秒
+    '15063':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - effect give @p minecraft:mining_fatigue 10 3
+        title:
+          text: '&5採掘低下10秒'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+          fontsize: 1
+    # [5658]: [Perfume]: [20] 豚x10
+    '5658':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - baisound pig 10 5 <sender>
+        title:
+          text: '&5豚x10'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+          fontsize: 1
+    # [5879]: [Doughnut]: [30] 小さいのx5
+    '5879':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - baisound silverfish 5 5 <sender>
+        title:
+          text: '&5小さいのx5'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+    # [13523]: [Genius]: [50] 鉄ピッケル
+    '13523':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - execute at @a run give @a minecraft:iron_pickaxe
+        title:
+          text: '&5鉄ピッケル'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+          fontsize: 1
+    # [Paper Crane] : {5659} : [99] 水入りバケツ
+    '5659':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - execute at @a run give @a water_bucket 1
+        title:
+          text: '&5水入りバケツ'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+    # [6097]: [Little Crown]: [99] TNT
+    '6097':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - baisound tnt 1 3 <sender>
+        title:
+          text: '&5TNT'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+    # [6427]: [Hat and Mustache]: [99] 動物いっぱい
+    '6427':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - baisound animals_happy 10 5 <sender>
+        title:
+          text: '&5動物いっぱい'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+    # [13087]: [Bubble Gum]: [99] ドーナツ砂
+    '13087':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - baisound seichi_donut 1 5 <sender>
+        title:
+          text: '&5ドーナツ砂'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+          fontsize: 1
+    # [5585]: [Confetti]: [100] ゾンビx100
+    '5585':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - baisound zombie 100 5 <sender>
+        title:
+          text: '&5ゾンビx100'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+    # [5660]: [Hand Hearts]: [100] スケルトンx100
+    '5660':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - baisound skeleton 100 5 <sender>
+        title:
+          text: '&5スケルトンx100'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+    # [8343]: [Hand Heartハートポーズ]: [100] 真っ暗15秒
+    '8343':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - effect give @p blindness 15 1
+        title:
+          text: '&5真っ暗15秒'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+          fontsize: 1
+    # [11177]: [Coffee Magic]: [199] ウィザスケx2
+    '11177':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - baisound wither_skeleton 2 5 <sender>
+        title:
+          text: '&5ウィザスケx2'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+          fontsize: 1
+    # [5586]: [Hearts]: [199] ダイヤ装備
+    '5586':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - baisound daiyasoubi 1 5 <sender>
+        title:
+          text: '&5ダイヤ装備'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+          fontsize: 1
+    # [5509]: [Sunglasses]: [199] かみなり
+    '5509':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - baisound lightning_bold 1 1 test
+        title:
+          text: '&5かみなり'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+          fontsize: 1
+    # [6007]: [Boxing Gloves]: [299] アーマーゾンビx20
+    '6007':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - baisound zombie-armer 20 5 <sender>
+        title:
+          text: '&5アーマーゾンビx20'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+          fontsize: 1
+    # [10560]: [Stinging Bee]: [199] ピッケル没収
+    '10560':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - baisound pikkerubossyuu 1 1 <sender>
+        title:
+          text: '&5ピッケル没収'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+          fontsize: 1
+    # [12577]: [Manifesting]: [500] 肩車ゾンビx100
+    '12577':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - baisound zombiekataguruma 50 5 <sender>
+        title:
+          text: '&5肩車ゾンビx100'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+          fontsize: 1
+    # [11809]: [Beating Heart]: [449] ネザライト装備
+    '11809':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - baisound nezaraitosoubi 1 5 <sender>
+        title:
+          text: '&5ネザライト装備'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+          fontsize: 1
+    # [11583]: [DJ Glasses]: [500] 砂落ち50x50
+    '11583':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - execute as @a run give @a minecraft:sand 64
+        title:
+          text: '&5砂落ち50x50'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+          fontsize: 1
+    # [Corgi] : {6267} : [299] 帯電クリーパー
+    '6267':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - baisound taiden 20 5 <sender>
+        title:
+          text: '&5帯電クリーパー'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+          fontsize: 1
+    # [9948]: [You’re Amazing]: [500] 大量TNT
+    '9948':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - baisound tnt 20 5 <sender>
+        title:
+          text: '&5大量TNT'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+          fontsize: 1
+    # [17408]: [Halloween Ghost]: [500] 大量TNT
+    '17408':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - baisound tnt 20 5 <sender>
+        title:
+          text: '&5大量TNT'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+          fontsize: 1
+    # [6365][7168]: [Money Gun]: [500] アイテム全募集
+    '6365':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - clear @p
+        title:
+          text: '&5アイテム全没収'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+          fontsize: 1
+    '7168':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - clear @p
+        title:
+          text: '&5アイテム全募集'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+          fontsize: 1
+    # [13072]: [Dragon Crown]: [500] TNTの雨
+    '13072':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - baisound tnt-kuusyuu 1 5 <sender>
+        title:
+          text: '&5TNTの雨'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+          fontsize: 1
+    # [5897]: [Swan]: [699] 全員集合
+    '5897':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - baisound all_shu-gou 1 1 <sender>
+        title:
+          text: '&5全員集合'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+          fontsize: 1
+    # [5978]: [Train]: [899] 死の騎士団
+    '5978':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - baisound skeleton_knight 150 5 <sender>
+        title:
+          text: '&5死の騎士団'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+          fontsize: 1
+    # [6233]: [Travel with You]: [999] 強制雨
+    '6233':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - baisound weather 1 1 test
+        title:
+          text: '&5強制雨'
+          subtitle: '&f<sender>&8&f強制雷雨発動'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+          fontsize: 1
+    # [11046]: [Galaxy]: [1000] マグマ地獄
+    '11046':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - execute as @a at @s run fill ~-5 ~2 ~-5 ~5 ~10 ~5 minecraft:lava
+        title:
+          text: '&5マグマ地獄'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+          fontsize: 1
+    # [17409]: [Trick or Treat]: [1000] マグマ地獄
+    '17409':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - execute as @a at @s run fill ~-5 ~2 ~-5 ~5 ~10 ~5 minecraft:lava
+        title:
+          text: '&5マグマ地獄'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+          fontsize: 1
+    # [9498]: [Blooming Ribbons]: [1000] ウォーデン
+    '9498':
+      actions:
+        execute:
+          asPlayer: true
+        title:
+          text: '&5ウォーデン'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+        spawn:
+          warden:
+            type: WARDEN
+            amount: 2
+            addSenderName: true
+            senderNameColor: '&e'
+    # [7529]: [Mystery Firework]: [1999] 魔女パニック
+    '7529':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - baisound witch_sabbat 50 5 <sender>
+        title:
+          text: '&5魔女パニック'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+          fontsize: 1
+    # [6820]: [Whale Diving]: [2150] ガストパーティー
+    '6820':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - baisound ghast 20 5 <sender>
+        title:
+          text: '&5ガストパーティー'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+          fontsize: 1
+    # [6646]: [Leon the Kitten]: [4888] ウィザー
+    '6646':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - baisound wither 1 5 <sender>
+        title:
+          text: '&5ウィザー'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+          fontsize: 1
+    # [17421]: [Boo's Town]: [15000] おじさんパーティー
+    '17421':
+      actions:
+        execute:
+          asPlayer: true
+          commands:
+          - baisound ozisan_party 100 5 <sender>
+        title:
+          text: '&5おじさんパーティー'
+          subtitle: '&f<sender>'
+          fadeIn: 10
+          stay: 70
+          fadeOut: 20
+          fontsize: 1

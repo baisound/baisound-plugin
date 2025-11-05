@@ -1,0 +1,74 @@
+# ===========================================
+# エンターテイメント機能設定
+# ===========================================
+entertainment:
+  # エンターテイメント機能全体の有効/無効切り替え
+  enabled: true
+  
+  # 共通設定
+  particle_effects: true
+  creator_notifications: true
+  debug_logging: false
+  
+  # EscapingChest設定（逃げ回るチェスト機能）
+  escaping_chest:
+    health: 20
+    base_speed: 130
+    boost_speed: 120.0
+    startup_delay_ticks: 20
+    movement_update_interval_ticks: 4
+    entity_launch_interval_ticks: 100
+    break_spawn_count: 20
+  
+  # BombChest設定（時限爆弾チェスト機能）
+  bomb_chest:
+    health: 50
+    warning_start_seconds: 10
+    urgent_start_seconds: 3
+    default_timer_seconds: 30
+    min_timer_seconds: 5
+    max_timer_seconds: 300
+    base_speed: 170.0
+    boost_speed: 220.0
+    explosion_power: 10.0
+    gear_drop_interval_ticks: 80
+    defeat_gear_count: 10
+    iron_gear_drop: true
+
+# # ===========================================
+# # エンターテイメント機能設定（テスト用）
+# # ===========================================
+# entertainment:
+#   # エンターテイメント機能全体の有効/無効切り替え
+#   enabled: true
+
+#   # 共通設定（テスト用設定）
+#   particle_effects: true
+#   creator_notifications: true
+#   debug_logging: true  # ← デバッグログ有効化でテスト確認しやすく
+
+#   # EscapingChest設定（逃げ回るチェスト機能）
+#   escaping_chest:
+#     health: 999              # ← 非常に高い体力（分離設定読み込み確認用）
+#     base_speed: 500          # ← 超高速（5.0倍速で明確に違いが分かる）
+#     boost_speed: 800.0       # ← さらに高速
+#     startup_delay_ticks: 5   # ← 短い遅延（すぐ動き出す）
+#     movement_update_interval_ticks: 1  # ← 非常に滑らか
+#     entity_launch_interval_ticks: 20   # ← 頻繁にエンティティ射出
+#     break_spawn_count: 100   # ← 大量スポーン（分離設定確認用）
+
+#   # BombChest設定（時限爆弾チェスト機能）
+#   bomb_chest:
+#     health: 777              # ← 特徴的な体力値（分離設定読み込み確認用）
+#     warning_start_seconds: 15 # ← 長めの警告時間
+#     urgent_start_seconds: 5   # ← 緊急警告時間
+#     default_timer_seconds: 60 # ← 長めのタイマー（テストしやすい）
+#     min_timer_seconds: 10     # ← 最小タイマー
+#     max_timer_seconds: 120    # ← 最大タイマー
+#     base_speed: 10.0        # ← 鈍速（明確に違いが分かる）
+#     boost_speed: 50.0       # ← ちょっとだけ高速
+#     explosion_power: 20.0    # ← 大爆発（2倍の威力で確認しやすい）
+#     gear_drop_interval_ticks: 40  # ← 頻繁なギア投下
+#     defeat_gear_count: 25    # ← 大量ギア（分離設定確認用）
+#     iron_gear_drop: true
+

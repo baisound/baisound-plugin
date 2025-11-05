@@ -1,0 +1,37 @@
+# ===========================================
+# リソースパック管理システム設定
+# ===========================================
+resource_pack:
+  # 基本設定
+  enabled: true
+  resourcePackUrl: ""
+  resourcePackHash: ""
+  
+  # テスト機能設定
+  test:
+    enabled: true
+    auto_create: true
+    pack_name: "Baisound Test Pack v4.2.0"
+    include_sounds: true
+    include_lang: true
+  
+  # 配布監視設定
+  monitoring:
+    enabled: true
+    track_success_rate: true
+    log_status_changes: true
+    auto_retry_failed: false
+  
+  # 自動配布設定
+  auto_distribution:
+    on_player_join: true
+    on_plugin_enable: true
+    delay_seconds: 5
+  
+  # バージョン管理
+  overwriteResourcePack: false
+  overwriteDataPack: false
+  resourcePackVersion: 1
+  dataPackVersion: 1
+  currentResourcePackVersion: 0
+  currentDataPackVersion: 0

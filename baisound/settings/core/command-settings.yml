@@ -1,0 +1,26 @@
+ # ===========================================                                                                                                                                         │ │
+ # コマンドログ抑制設定（シンプル版）                                                                                                                                                  │ │
+ # ===========================================                                                                                                                                         │ │
+ command_log_suppression:                                                                                                                                                              │ │
+   enabled: true                                                                                                                                                                       │ │
+                                                                                                                                                                                       │ │
+   # 抑制対象コマンド                                                                                                                                                                  │ │
+   suppressed_commands:                                                                                                                                                                │ │
+     # 基本コマンド                                                                                                                                                                    │ │
+     - "summon"                                                                                                                                                                        │ │
+     - "effect"                                                                                                                                                                        │ │
+     - "give"                                                                                                                                                                          │ │
+     - "tp"                                                                                                                                                                            │ │
+     - "teleport"                                                                                                                                                                      │ │
+     - "execute"                                                                                                                                                                       │ │
+     - "fill"                                                                                                                                                                          │ │
+     - "setblock"                                                                                                                                                                      │ │
+     - "particle"                                                                                                                                                                      │ │
+     - "playsound"                                                                                                                                                                     │ │
+     - "title"                                                                                                                                                                         │ │
+     - "scoreboard"                                                                                                                                                                    │ │
+                                                                                                                                                                                       │ │
+     # コマンドブロック関連（TrybaiCommandBlock用）                                                                                                                                    │ │
+     - "micra_landfill"    # 妨害埋め立てマイクラ                                                                                                                                      │ │
+     - "micra_digger"      # 妨害整地マイクラ                                                                                                                                          │ │
+     - "micra_survival"    # 妨害サバイバルマイクラ      

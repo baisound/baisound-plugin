@@ -1,0 +1,35 @@
+# TikTok参加リスナー設定
+join_listener:
+  enabled: true
+  
+  # 参加処理設定
+  join_settings:
+    enabled: true
+    welcome_message_enabled: true
+    first_time_bonus_enabled: true
+    returning_user_bonus_enabled: true
+    
+  # 初回参加者向けアクション
+  first_time_actions:
+    execute:
+      asPlayer: true
+      commands:
+      - "playsound minecraft:entity.player.levelup master @a ~ ~ ~ 1 1"
+      - "execute as @r[gamemode=survival] run give @s minecraft:bread 1"
+      - "baisound villager 1 1 <sender>"
+    title:
+      text: '&5視聴'
+      subtitle: '&f<sender>'
+      fadeIn: 10
+      stay: 70
+      fadeOut: 20
+      fontsize: 1
+
+  # 参加者数マイルストーン
+  viewer_milestones:
+    10:
+      - "say &e視聴者10人突破！ミニイベント開始！"
+      - "execute as @r[gamemode=survival] run baisound roulette test <sender>"
+    25:
+      - "say &6視聴者25人突破！アクションルーレット開始！"
+      - "execute as @r[gamemode=survival] run baisound action like-mob <sender>"

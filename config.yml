@@ -1,34 +1,38 @@
+# ===========================================
+# Baisound Plugin v4.2.0 - メイン設定
+# ===========================================
+cloggerKey: jguMIZZEDXvSF2Y73RnxWQkQkpmAAQxg
+logging:
+  # ==== デバッグログ制御 ====
+  debug_enabled: true # これだけでOK
+  cloggerKey: jguMIZZEDXvSF2Y73RnxWQkQkpmAAQxg
+
+# プラグイン基本情報
+plugin:
+  version: 1.20.1-4.2.0
+  startup_on_boot: true
+  target_players:
+  - xxxxxxx     # ⓵ MinecraftのIDを設定ください
+
+# TikTok基本接続設定
 tiktok:
-  log_directory: C:\WorkFolders\logs # ギフトログの保存先ディレクトリ
-  gift_directory: C:\WorkFolders\logs\giftimages # ギフトデータ用のサブディレクトリ
-  #  streamer: "exampleStreamer" # 接続するTikTokのストリーマー名
   reconnect_interval: 5
   reconnect_timeout: 16
-  # TikTokストリーマー名（必須）
-  streamer: xxxxxxxxx # TikTokストリーマーのユーザー名
+  mytiktokid: xxxxxxx     # ⓶ あなたのTikTokのIDを設定ください
+  streamer: xxxxxxx       # ⓷ 配信先TikTokのIDを設定ください
+  log_directory: C:\WorkFolders\logs
+  gift_directory: C:\WorkFolders\logs\giftimages
 
-targetPlayers: # Minecraftのプレイヤー
-  - xxxxxxxxx
+# ルーレット基本設定
+roulette:
+  gift_roulette: true # 既存TikTokルーレット
+  action_roulette: true # 新機能アクションルーレット
 
-commandBlockCheck:
-  blocks:
-  - x: -6
-    y: -62
-    z: 37
-    requiredCustomName: TrybaiCommandBlock
-
-death:
-  enable: true
-  death_count:
-    '1':
-      command: say {player} 死亡 {death_count} 回目!
-      sound: custom.sounds.kill1
-    '5':
-      command: give {player} diamond 1
-      sound: custom.sounds.kill5
-    '10':
-      command: say {player} 死亡 {death_count} 回目!
-      sound: custom.sounds.kill10
-
+# 設定ファイル管理
+config_management:
+  settings_directory: settings/
+  auto_reload_on_change: false
+  backup_on_modification: true
+  validation_enabled: true
 currentResourcePackVersion: 1
 currentDataPackVersion: 1

@@ -1,0 +1,51 @@
+# ===========================================
+# 拡張演出システム設定
+# ===========================================
+enhanced_effects:
+  # 基本設定
+  enabled: true
+  default_level: CINEMATIC
+  
+  # 演出レベル別設定
+  levels:
+    SIMPLE:
+      particles: false
+      sounds: true
+      titles: true
+      boss_bar: false
+      action_bar: true
+      screen_effects: false
+      cinematic_mode: false
+      
+    NORMAL:
+      particles: true
+      sounds: true
+      titles: true
+      boss_bar: true
+      action_bar: true
+      screen_effects: false
+      cinematic_mode: false
+      
+    ENHANCED:
+      particles: true
+      sounds: true
+      titles: true
+      boss_bar: true
+      action_bar: true
+      screen_effects: true
+      cinematic_mode: false
+      
+    CINEMATIC:
+      particles: true
+      sounds: true
+      titles: true
+      boss_bar: true
+      action_bar: true
+      screen_effects: true
+      cinematic_mode: true
+
+  # 演出設定
+  duration_seconds: 5
+  particle_density: 1.0
+  sound_volume: 1.0
+  title_fade_duration: [10, 70, 20]

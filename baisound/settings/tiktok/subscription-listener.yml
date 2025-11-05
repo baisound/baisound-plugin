@@ -1,0 +1,36 @@
+# TikTokサブスクリプションリスナー設定
+subscription_listener:
+  enabled: true
+  enable_subscription_logging: true
+
+  # 対象プレイヤー指定（空の場合は全員）
+  target_players: []
+    
+  # サブスク時アクション
+  actions:
+    execute:
+      asPlayer: true
+      commands:
+      - "say <sender>サブスク！"
+      - "baisound ravager 1 3 <sender>"
+    title:
+      text: '&5フォロー'
+      subtitle: '&f<sender>'
+      fadeIn: 10
+      stay: 70
+      fadeOut: 20
+      fontsize: 1
+
+  # サブスクライバー数マイルストーン機能
+  subscriber_milestones:
+    enabled: true
+    thresholds: [10, 25, 50, 100, 250, 500, 1000]
+    reward_actions:
+      execute:
+        asPlayer: false
+        commands:
+          - "say サブスクマイル達成！"
+          - "baisound hanabi"
+      title:
+        text: '&6マイルストーン達成'
+        subtitle: '&eサブスクライバー数記録更新！'

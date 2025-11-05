@@ -1,0 +1,37 @@
+# TikTokシェアリスナー設定
+share_listener:
+  enabled: true
+  enable_share_logging: true
+
+  # シェア処理設定
+  share_settings:
+    enabled: true
+    special_reward_enabled: true
+    share_bonus_enabled: true
+    
+  # シェア時アクション
+  actions:
+      execute:
+        asPlayer: true
+        commands:
+        - "say <sender>ライブシェア！"
+        - "baisound pig 1 3 <sender>"
+      title:
+        text: '&5シェア'
+        subtitle: '&f<sender>'
+        fadeIn: 10
+        stay: 70
+        fadeOut: 20
+        fontsize: 1
+    # - "playsound minecraft:entity.firework_rocket.blast master @a ~ ~ ~ 1 1"
+    # - "execute as @r[gamemode=survival] run give @s minecraft:emerald 2"
+    
+  # シェア特別報酬
+  # special_rewards:
+  #   share_count_rewards:
+  #     1:
+  #       - "say &e初シェアボーナス！ありがとうございます！"
+  #       - "execute as @r[gamemode=survival] run roulette Mini"
+  #     5:
+  #       - "say &6シェア5回達成！アクションルーレット開始！"
+  #       - "execute as @r[gamemode=survival] run roulette Action"

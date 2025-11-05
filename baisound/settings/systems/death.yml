@@ -1,0 +1,23 @@
+# ===========================================
+# 死亡カウントシステム設定
+# ===========================================
+death_system:
+  enabled: true
+  
+  # 死亡カウント別アクション
+  death_count:
+    '1':
+      command: say {player} 死亡 {death_count} 回目!
+      sound: custom.sounds.kill1
+    '50':
+      command: baisound roulette epic 5の倍数 {player}
+  
+  # 表示設定
+  display:
+    death_message_enabled: true
+    death_sound_enabled: true
+    death_title_enabled: false
+  
+  # 統計・ログ
+  enable_statistics: true
+  log_death_events: true
